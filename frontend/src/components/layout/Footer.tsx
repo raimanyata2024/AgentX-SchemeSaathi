@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { ShieldCheck, Info } from 'lucide-react';
 
@@ -32,6 +33,10 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/8 text-ivory/55">
+          <div className="flex items-center gap-4">
+            <Link to="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy &amp; consent</Link>
+            <Link to="/evaluation" className="hover:text-white underline-offset-2 hover:underline">Evaluation</Link>
+          </div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-sage" />
             <span>Deterministic Rule Verification • Strict Citizen Privacy</span>

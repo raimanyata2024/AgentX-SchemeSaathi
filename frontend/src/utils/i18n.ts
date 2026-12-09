@@ -41,7 +41,9 @@ export function getCategoryLabel(
 
 const LEGACY_SLUG_TO_SCHEME_CODE: Record<string, string> = {
   'scheme-pm-kisan-01': 'PM-KISAN',
+  'pm-kisan': 'PM-KISAN',
   'scheme-pmjay-03': 'AB-PMJAY',
+  'ab-pmjay': 'AB-PMJAY',
   'scheme-nmms-04': 'NMMS',
 };
 

@@ -2,9 +2,12 @@ import { APIResponse, APIError } from '@/types';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
 
+const REQUEST_TIMEOUT_MS = 15000;
+
 class APIClient {
   private token: string | null = null;
-  private mockMode: boolean = import.meta.env.VITE_USE_MOCK === 'true';
+  // Demo (offline) mode is the default: the site works with no backend. Set VITE_USE_MOCK=false to default to live.
+  private mockMode: boolean = import.meta.env.VITE_USE_MOCK !== 'false';
 
   constructor() {
     // Check localStorage if available in browser environment
@@ -62,10 +65,13 @@ class APIClient {
       headers['Authorization'] = `Bearer ${this.token}`;
     }
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     try {
       const response = await fetch(url, {
         ...options,
         headers,
+        signal: controller.signal,
       });
 
       const json: APIResponse<T> = await response.json().catch(() => {
@@ -90,10 +96,29 @@ class APIClient {
       if (err && typeof err === 'object' && 'code' in err && 'message' in err) {
         throw err as APIError;
       }
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw { code: 'TIMEOUT', message: 'The server took too long to respond.' } as APIError;
+      }
       throw {
         code: 'NETWORK_ERROR',
         message: err instanceof Error ? err.message : 'Unable to connect to the backend server.',
       } as APIError;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /** Quick reachability probe used to fall back to demo mode when the backend is down or cold. */
+  public async probe(timeoutMs = 5000): Promise<boolean> {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), timeoutMs);
+    try {
+      const res = await fetch(`${API_BASE_URL}/health`, { signal: ctl.signal });
+      return res.ok;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(t);
     }
   }
 

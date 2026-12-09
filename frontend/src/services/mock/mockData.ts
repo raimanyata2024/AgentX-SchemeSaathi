@@ -15,6 +15,7 @@ export const MOCK_USER_PROFILE: UserProfile = {
   user_id: "user-101-uuid",
   full_name: "Ramesh Kumar Patel",
   date_of_birth: "1988-06-15",
+  gender: "male",
   state: "Uttar Pradesh",
   district: "Varanasi",
   residence_type: "rural",
@@ -137,7 +138,7 @@ export const MOCK_SCHEMES: Scheme[] = [
 
 export const MOCK_ELIGIBILITY_RESULTS: Record<string, EligibilityResult> = {
   "scheme-pm-kisan-01": {
-    scheme_id: "scheme-pm-kisan-01",
+    scheme_id: "pm-kisan",
     result: "eligible",
     condition_results: [
       {
@@ -210,7 +211,7 @@ export const MOCK_DOCUMENT_REQUIREMENTS: Record<string, DocumentRequirement[]> =
   "scheme-pm-kisan-01": [
     {
       id: "doc-pmkisan-aadhaar",
-      scheme_id: "scheme-pm-kisan-01",
+      scheme_id: "pm-kisan",
       document_type: "aadhaar",
       is_mandatory: true,
       guidance: "Aadhaar card issued by UIDAI with linked mobile number.",
@@ -219,7 +220,7 @@ export const MOCK_DOCUMENT_REQUIREMENTS: Record<string, DocumentRequirement[]> =
     },
     {
       id: "doc-pmkisan-bank",
-      scheme_id: "scheme-pm-kisan-01",
+      scheme_id: "pm-kisan",
       document_type: "bank_passbook",
       is_mandatory: true,
       guidance: "Bank passbook front page showing Account No and IFSC Code, linked with Aadhaar NPCI seeding.",
@@ -228,7 +229,7 @@ export const MOCK_DOCUMENT_REQUIREMENTS: Record<string, DocumentRequirement[]> =
     },
     {
       id: "doc-pmkisan-land",
-      scheme_id: "scheme-pm-kisan-01",
+      scheme_id: "pm-kisan",
       document_type: "land_records",
       is_mandatory: true,
       guidance: "Land ownership records (Khatauni / RoR / Patta) from local Tehsil / Revenue Department.",
@@ -239,7 +240,7 @@ export const MOCK_DOCUMENT_REQUIREMENTS: Record<string, DocumentRequirement[]> =
   "scheme-pmay-g-02": [
     {
       id: "doc-pmay-aadhaar",
-      scheme_id: "scheme-pmay-g-02",
+      scheme_id: "pmay-g",
       document_type: "aadhaar",
       is_mandatory: true,
       guidance: "Aadhaar cards for all family members.",
@@ -247,7 +248,7 @@ export const MOCK_DOCUMENT_REQUIREMENTS: Record<string, DocumentRequirement[]> =
     },
     {
       id: "doc-pmay-bank",
-      scheme_id: "scheme-pmay-g-02",
+      scheme_id: "pmay-g",
       document_type: "bank_passbook",
       is_mandatory: true,
       guidance: "Beneficiary bank account details for direct fund transfers.",
@@ -255,7 +256,7 @@ export const MOCK_DOCUMENT_REQUIREMENTS: Record<string, DocumentRequirement[]> =
     },
     {
       id: "doc-pmay-jobcard",
-      scheme_id: "scheme-pmay-g-02",
+      scheme_id: "pmay-g",
       document_type: "mgnrega_job_card",
       is_mandatory: false,
       guidance: "MGNREGA job card number to claim 90/95 days of unskilled labour allowance.",
@@ -291,7 +292,7 @@ export const MOCK_APPLICATIONS: ApplicationDraft[] = [
   {
     id: "app-draft-001",
     user_id: "user-101-uuid",
-    scheme_id: "scheme-pm-kisan-01",
+    scheme_id: "pm-kisan",
     scheme_name: "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
     form_data: {
       applicant_name: "Ramesh Kumar Patel",
@@ -319,7 +320,7 @@ export const MOCK_APPLICATIONS: ApplicationDraft[] = [
   {
     id: "app-draft-002",
     user_id: "user-101-uuid",
-    scheme_id: "scheme-pmay-g-02",
+    scheme_id: "pmay-g",
     scheme_name: "Pradhan Mantri Awas Yojana - Gramin",
     form_data: {
       applicant_name: "Ramesh Kumar Patel",
@@ -339,7 +340,7 @@ export const MOCK_APPLICATIONS: ApplicationDraft[] = [
   {
     id: "app-draft-003",
     user_id: "user-101-uuid",
-    scheme_id: "scheme-pmjay-03",
+    scheme_id: "ab-pmjay",
     scheme_name: "Ayushman Bharat PM-JAY",
     form_data: {
       beneficiary_name: "Ramesh Kumar Patel",

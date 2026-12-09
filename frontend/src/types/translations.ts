@@ -11,6 +11,7 @@ export interface Translations {
     documents: string;
     applications: string;
     dashboard: string;
+    track: string;
     profile: string;
   };
   actions: {
@@ -68,6 +69,7 @@ export const translations: Record<Language, Translations> = {
       documents: "Documents",
       applications: "Applications",
       dashboard: "Dashboard",
+      track: "Track",
       profile: "Profile",
     },
     actions: {
@@ -123,6 +125,7 @@ export const translations: Record<Language, Translations> = {
       documents: "दस्तावेज़",
       applications: "आवेदन स्थिति",
       dashboard: "डैशबोर्ड",
+      track: "ट्रैक",
       profile: "प्रोफ़ाइल",
     },
     actions: {
@@ -178,6 +181,7 @@ export const translations: Record<Language, Translations> = {
       documents: "कागदपत्रे",
       applications: "अर्ज स्थिती",
       dashboard: "डॅशबोर्ड",
+      track: "ट्रॅक",
       profile: "प्रोफाईल",
     },
     actions: {

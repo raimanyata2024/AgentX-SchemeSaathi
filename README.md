@@ -310,3 +310,15 @@ Distributed under the terms of the [LICENSE](LICENSE) file.
 Made with ❤️ to help every citizen reach the benefits they deserve.
 
 </div>
+
+---
+
+## 🆕 Offline demo mode and Track page
+
+- **Works with no backend.** The site defaults to demo mode (`VITE_USE_MOCK` unset or `true`). It bundles all 31 scheme JSON files, runs a TypeScript port of the deterministic eligibility engine against your profile, answers in English, Hindi and Marathi, and builds document checklists from each scheme's `required_documents`. If you switch to live mode and the backend is unreachable, the app falls back to demo mode automatically after a 6 second probe.
+- **Faster first load.** Pages are lazy-loaded, so the initial JavaScript dropped from about 637 KB to about 107 KB (plus a cached vendor chunk). API calls time out after 15 seconds instead of hanging.
+- **Track page (`/track`).** Application progress stages, pending-task reminders, and an audit trail of agent tool calls, eligibility checks and profile updates. Status changes in demo mode are clearly labelled as simulation.
+- Regenerate the bundled catalogue after editing `backend/data/schemes/*.json` with `python3 frontend/scripts/gen-demo-catalogue.py`.
+- **Source-grounded answers (RAG).** Free-text questions are answered by BM25 retrieval over every scheme passage and verified source-evidence statement, with citation, issuing authority and last-verified date on each hit.
+- **Privacy & consent (`/privacy`).** Document-sharing consent switch, data export, and delete-all-my-data.
+- **Evaluation (`/evaluation`).** Live measurement of the PDF's targets (retrieval, eligibility accuracy, traceability, language detection) on a small curated test set.

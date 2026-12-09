@@ -4,7 +4,7 @@ import { apiClient } from '@/services/api/client';
 import { isAuthenticationError } from '@/utils/errors';
 import { profileService } from '@/services/api/profileService';
 import { authService, RegisterRequest } from '@/services/api/authService';
-import { MOCK_USER_PROFILE } from '@/services/mock/mockData';
+import { getDemoProfile } from '@/services/demo/store';
 
 interface AuthCredentials {
   email?: string;
@@ -43,9 +43,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return p;
     } catch (err) {
       if (apiClient.isMockMode()) {
-        setProfile(MOCK_USER_PROFILE);
-        setUser({ id: MOCK_USER_PROFILE.user_id, email: 'ramesh.farmer@example.com' });
-        return MOCK_USER_PROFILE;
+        const demo = getDemoProfile();
+        setProfile(demo);
+        setUser({ id: demo.user_id, email: 'ramesh.farmer@example.com' });
+        return demo;
       } else {
         if (isAuthenticationError(err)) {
           // Clear expired/invalid token so isAuthenticated reflects real session validity

@@ -22,6 +22,7 @@ export const Header: React.FC = () => {
     { to: '/eligible', label: t.nav.eligibility },
     { to: '/chat', label: t.nav.chat },
     { to: '/applications', label: t.nav.applications },
+    { to: '/track', label: t.nav.track },
   ];
 
   return (

@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
-import { BookOpen, Sparkles, FolderKanban, LayoutDashboard, Home } from 'lucide-react';
+import { BookOpen, Sparkles, FolderKanban, LayoutDashboard, Home, ListChecks } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 export const MobileNav: React.FC = () => {
@@ -12,6 +12,7 @@ export const MobileNav: React.FC = () => {
     { to: '/schemes', label: t.nav.schemes, icon: BookOpen },
     { to: '/chat', label: t.nav.chat, icon: Sparkles, highlight: true },
     { to: '/applications', label: t.nav.applications, icon: FolderKanban },
+    { to: '/track', label: t.nav.track, icon: ListChecks },
     { to: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
   ];
 

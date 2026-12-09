@@ -1,32 +1,15 @@
 import { apiClient } from './client';
 import { DocumentRequirement, UserDocument } from '@/types';
-import { MOCK_DOCUMENT_REQUIREMENTS, MOCK_USER_DOCUMENTS } from '../mock/mockData';
+import { MOCK_USER_DOCUMENTS } from '../mock/mockData';
+import { findScheme } from '../demo/catalogue';
 
 let localUserDocs: UserDocument[] = [...MOCK_USER_DOCUMENTS];
 
 export const documentService = {
   async getChecklist(schemeId: string): Promise<DocumentRequirement[]> {
     if (apiClient.isMockMode()) {
-      const requirements = MOCK_DOCUMENT_REQUIREMENTS[schemeId] || [
-        {
-          id: `doc-${schemeId}-generic-aadhaar`,
-          scheme_id: schemeId,
-          document_type: 'aadhaar',
-          is_mandatory: true,
-          guidance: 'Aadhaar Card issued by UIDAI.',
-          source_url: 'https://uidai.gov.in/',
-          last_verified_at: '2026-11-07',
-        },
-        {
-          id: `doc-${schemeId}-generic-income`,
-          scheme_id: schemeId,
-          document_type: 'income_certificate',
-          is_mandatory: true,
-          guidance: 'Income certificate issued by competent authority (Tehsildar/SDM).',
-          last_verified_at: '2026-11-07',
-        },
-      ];
-      return Promise.resolve(requirements);
+      const scheme = await findScheme(schemeId);
+      return (scheme?.required_documents as DocumentRequirement[]) || [];
     }
     return apiClient.post<DocumentRequirement[]>('/documents/checklist', { scheme_id: schemeId });
   },

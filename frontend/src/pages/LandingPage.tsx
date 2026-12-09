@@ -275,7 +275,7 @@ export const LandingPage: React.FC = () => {
                   <ShieldCheck className="w-5 h-5 text-[#172B45]" />
                 </div>
                 <div>
-                  <div className="font-extrabold text-[#172B45] text-sm leading-none">100+</div>
+                  <div className="font-extrabold text-[#172B45] text-sm leading-none">31</div>
                   <span className="text-[#172B45]/60 text-[11px]">
                     {pickLang(language, 'Schemes', 'सरकारी योजनाएं', 'शासकीय योजना')}
                   </span>
@@ -614,7 +614,7 @@ export const LandingPage: React.FC = () => {
             <div className="pt-5 mt-5 border-t border-[#172B45]/6 flex items-center justify-between text-xs">
               <span className="font-bold text-[#172B45]">₹6,000 / yr</span>
               <Link
-                to="/schemes/scheme-pm-kisan-01"
+                to="/schemes/pm-kisan"
                 className="font-semibold text-[#E67E22] hover:underline flex items-center gap-1"
               >
                 <span>Details</span>
@@ -642,7 +642,7 @@ export const LandingPage: React.FC = () => {
             <div className="pt-5 mt-5 border-t border-[#172B45]/6 flex items-center justify-between text-xs">
               <span className="font-bold text-[#172B45]">₹5,00,000 / yr</span>
               <Link
-                to="/schemes/scheme-pmjay-03"
+                to="/schemes/ab-pmjay"
                 className="font-semibold text-[#E67E22] hover:underline flex items-center gap-1"
               >
                 <span>Details</span>

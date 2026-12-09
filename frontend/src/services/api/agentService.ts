@@ -4,7 +4,7 @@ import {
   ConversationSummary,
   PersistedConversationResponse,
 } from '@/types';
-import { MOCK_AGENT_CHAT_RESPONSES } from '../mock/mockData';
+import { demoChat } from '../demo/agent';
 
 export const agentService = {
   async listConversations(): Promise<{ conversations: ConversationSummary[] }> {
@@ -45,23 +45,9 @@ export const agentService = {
     }
   ): Promise<AgentResponse> {
     if (apiClient.isMockMode()) {
-      const lower = message.toLowerCase();
-      let response = MOCK_AGENT_CHAT_RESPONSES.default;
-      if (lower.includes('kisan') || lower.includes('farmer') || lower.includes('खेती') || lower.includes('किसान') || lower.includes('शेतकरी')) {
-        response = MOCK_AGENT_CHAT_RESPONSES.farmer;
-      } else if (lower.includes('scholarship') || lower.includes('छात्र') || lower.includes('student') || lower.includes('शिष्यवृत्ती')) {
-        response = MOCK_AGENT_CHAT_RESPONSES.scholarship;
-      } else if (lower.includes('doc') || lower.includes('दस्तावेज़') || lower.includes('कागजात') || lower.includes('कागदपत्रे')) {
-        response = MOCK_AGENT_CHAT_RESPONSES.documents;
-      }
-
-      return Promise.resolve({
-        ...response,
-        conversation_id: conversationId || `conv-${Date.now()}`,
-        spoken_text: response.message,
-        detected_language: language === 'auto' ? 'hi' : language,
-        workflow_step: options?.workflow_step || 'TALK',
-      });
+      // Small think-time so the UI shows its typing state, without the old multi-second waits.
+      await new Promise((r) => setTimeout(r, 350));
+      return demoChat(message, conversationId, language, options);
     }
 
     return apiClient.post<AgentResponse>('/agent/chat', {

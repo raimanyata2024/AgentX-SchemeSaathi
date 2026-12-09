@@ -1,6 +1,9 @@
 import { apiClient } from './client';
 import { EligibilityResult, BatchEligibilityResponse } from '@/types';
-import { MOCK_ELIGIBILITY_RESULTS } from '../mock/mockData';
+import { loadCatalogue, findScheme } from '../demo/catalogue';
+import { evaluateScheme } from '../demo/engine';
+import { getDemoProfile } from '../demo/store';
+import { logAudit } from '../demo/audit';
 
 export const eligibilityService = {
   async checkEligibility(
@@ -8,25 +11,11 @@ export const eligibilityService = {
     profileOverride?: Record<string, unknown>
   ): Promise<EligibilityResult> {
     if (apiClient.isMockMode()) {
-      const result = MOCK_ELIGIBILITY_RESULTS[schemeId] || {
-        scheme_id: schemeId,
-        result: "potentially_eligible",
-        condition_results: [
-          {
-            field: "annual_family_income",
-            operator: "exists",
-            expected_value: "specified",
-            actual_value: 120000,
-            passed: true,
-            explanation: "Income matches baseline threshold.",
-          },
-        ],
-        missing_fields: ["domicile_certificate_verified"],
-        rule_version_id: "rule-generic-v1",
-        evaluated_at: new Date().toISOString(),
-        explanation: "Based on standard profile attributes you appear potentially eligible, but domicile proof is needed for confirmation.",
-      };
-      return Promise.resolve(result);
+      const scheme = await findScheme(schemeId);
+      if (!scheme) throw { code: 'NOT_FOUND', message: `Scheme '${schemeId}' not found.` };
+      const result = evaluateScheme(scheme as never, getDemoProfile(), profileOverride);
+      logAudit('eligibility_check', `${result.scheme_code}: ${result.result}`, result.explanation);
+      return result;
     }
     return apiClient.post<EligibilityResult>('/eligibility/check?include_pending=true', {
       scheme_id: schemeId,
@@ -40,18 +29,20 @@ export const eligibilityService = {
     profile_override?: Record<string, unknown>;
   }): Promise<BatchEligibilityResponse> {
     if (apiClient.isMockMode()) {
-      const mockList: EligibilityResult[] = Object.values(MOCK_ELIGIBILITY_RESULTS);
-      const eligibleCount = mockList.filter((r) => r.result === 'eligible').length;
-      const ineligibleCount = mockList.filter((r) => r.result === 'not_eligible').length;
-      const unknownCount = mockList.length - eligibleCount - ineligibleCount;
-
-      return Promise.resolve({
-        total_evaluated: mockList.length,
-        eligible_count: eligibleCount,
-        ineligible_count: ineligibleCount,
-        unknown_count: unknownCount,
-        results: mockList,
-      });
+      const profile = getDemoProfile();
+      let schemes = await loadCatalogue();
+      if (params?.category) schemes = schemes.filter((s) => s.category === params.category);
+      if (params?.include_pending === false) schemes = schemes.filter((s) => s.scheme_status === 'active');
+      const results = schemes.map((s) => evaluateScheme(s as never, profile, params?.profile_override));
+      const eligible = results.filter((r) => r.result === 'eligible').length;
+      const ineligible = results.filter((r) => r.result === 'not_eligible').length;
+      return {
+        total_evaluated: results.length,
+        eligible_count: eligible,
+        ineligible_count: ineligible,
+        unknown_count: results.length - eligible - ineligible,
+        results,
+      };
     }
 
     return apiClient.post<BatchEligibilityResponse>('/eligibility/evaluate-all', {

@@ -28,8 +28,8 @@ describe('Frontend Services & API Contract Matching', () => {
   });
 
   it('evaluates deterministic eligibility results', async () => {
-    const result = await eligibilityService.checkEligibility('scheme-pm-kisan-01');
-    expect(result.scheme_id).toBe('scheme-pm-kisan-01');
+    const result = await eligibilityService.checkEligibility('pm-kisan');
+    expect(result.scheme_id).toBe('pm-kisan');
     expect(['eligible', 'not_eligible', 'potentially_eligible', 'insufficient_information']).toContain(result.result);
     expect(result.condition_results.length).toBeGreaterThan(0);
     expect(result.condition_results[0]).toHaveProperty('passed');
@@ -37,7 +37,7 @@ describe('Frontend Services & API Contract Matching', () => {
   });
 
   it('manages document checklists and user documents', async () => {
-    const checklist = await documentService.getChecklist('scheme-pm-kisan-01');
+    const checklist = await documentService.getChecklist('pm-kisan');
     expect(checklist.length).toBeGreaterThan(0);
     expect(checklist.some((d) => d.document_type === 'aadhaar')).toBe(true);
 
@@ -46,7 +46,7 @@ describe('Frontend Services & API Contract Matching', () => {
   });
 
   it('handles application drafting, validation, and confirmation lifecycle', async () => {
-    const draft = await applicationService.createDraft('scheme-pm-kisan-01', {
+    const draft = await applicationService.createDraft('pm-kisan', {
       applicant_name: 'Test Citizen',
       land_holding_acres: 1.0,
       state: 'Uttar Pradesh',

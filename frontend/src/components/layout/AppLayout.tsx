@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { Layers } from 'lucide-react';
 
 export const AppLayout: React.FC = () => {
-  const { isMockMode } = useApiMode();
+  const { isMockMode, fellBack } = useApiMode();
   const { t } = useLanguage();
   const location = useLocation();
   const isLanding = location.pathname === '/';
@@ -21,7 +21,7 @@ export const AppLayout: React.FC = () => {
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-3">
           <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-saffron-light/80 border border-saffron/20 text-saffron-dark text-xs font-medium">
             <Layers className="w-4 h-4 shrink-0 text-saffron" />
-            <span>{t.labels.mockModeNotice}</span>
+            <span>{fellBack ? 'The live backend is not reachable right now, so the full offline demo is running (31 verified schemes, real eligibility rules).' : t.labels.mockModeNotice}</span>
           </div>
         </div>
       )}

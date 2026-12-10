@@ -5,6 +5,7 @@ import { isAuthenticationError } from '@/utils/errors';
 import { profileService } from '@/services/api/profileService';
 import { authService, RegisterRequest } from '@/services/api/authService';
 import { getDemoProfile } from '@/services/demo/store';
+import { demoRegister, demoSignIn, demoSignOut } from '@/services/demo/accounts';
 
 interface AuthCredentials {
   email?: string;
@@ -83,6 +84,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     if (apiClient.isMockMode()) {
+      if (credentials?.email) demoSignIn(credentials.email);
       const activeToken = credentials?.token || 'mock-demo-jwt-token-scheme-saathi';
       apiClient.setToken(activeToken);
       setToken(activeToken);
@@ -99,20 +101,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const register = async (data: RegisterRequest): Promise<UserProfile | null> => {
     if (apiClient.isMockMode()) {
+      const newProfile = demoRegister(data.email, data.full_name || '');
       const activeToken = 'mock-new-citizen-token';
       apiClient.setToken(activeToken);
       setToken(activeToken);
-      const newMockProfile: UserProfile = {
-        id: 'mock-new-profile-id',
-        user_id: 'mock-new-user-id',
-        full_name: data.full_name || '',
-        preferred_language: 'hi',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
-      setProfile(newMockProfile);
-      setUser({ id: 'mock-new-user-id', email: data.email });
-      return newMockProfile;
+      setProfile(newProfile);
+      setUser({ id: newProfile.user_id, email: data.email });
+      return newProfile;
     }
 
     const res = await authService.register(data);
@@ -122,6 +117,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = () => {
+    if (apiClient.isMockMode()) demoSignOut();
     apiClient.setToken(null);
     setToken(null);
     setUser(null);

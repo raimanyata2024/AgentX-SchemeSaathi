@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { useApiMode } from '@/context/ApiModeContext';
 import { pickLang } from '@/utils/i18n';
 import { Modal } from '@/components/common/Modal';
 import { Button } from '@/components/common/Button';
@@ -17,7 +18,10 @@ interface LoginModalProps {
 }
 
 export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
-  const { profile, isAuthenticated, login, register, logout } = useAuth();
+  const { profile, token, login, register, logout } = useAuth();
+  const { isMockMode } = useApiMode();
+  // `isAuthenticated` is always true in demo mode (guests browse a sample profile), so use the session token here.
+  const signedIn = Boolean(token);
   const { language } = useLanguage();
   const navigate = useNavigate();
 
@@ -69,7 +73,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         // New user has incomplete profile -> redirect to onboarding
         navigate('/onboarding');
       } else {
-        const userEmail = email.includes('@') ? email : (email ? `citizen_${email}@example.gov.in` : 'ramesh.farmer@example.gov.in');
+        const userEmail = email.includes('@') ? email : `citizen_${email}@example.gov.in`;
         const p = await login({
           email: userEmail,
           password: password || 'SecureCitizenPassword123!',
@@ -120,7 +124,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             <User className="w-4 h-4" />
           </div>
           <span>
-            {isAuthenticated
+            {signedIn
               ? pickLang(language, 'Citizen Account', 'नागरिक खाता', 'नागरिक खाते')
               : isRegisterMode
               ? pickLang(language, 'New Citizen Registration', 'नया नागरिक पंजीकरण (Register)', 'नवीन नागरिक नोंदणी')
@@ -129,7 +133,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         </div>
       }
     >
-      {isAuthenticated && profile ? (
+      {signedIn && profile ? (
         <div className="space-y-5">
           <div className="p-4 rounded-2xl bg-ivory-100 border border-navy/10 flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center font-bold text-lg">
@@ -217,6 +221,17 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             </div>
           )}
 
+          {isMockMode && (
+            <p className="text-[11px] text-navy/60">
+              {pickLang(
+                language,
+                'Demo mode: accounts are saved only in this browser and passwords are not checked. Do not enter a real password.',
+                'डेमो मोड: खाते केवल इसी ब्राउज़र में सेव होते हैं और पासवर्ड जाँचा नहीं जाता। असली पासवर्ड न डालें।',
+                'डेमो मोड: खाती फक्त याच ब्राउझरमध्ये जतन होतात आणि पासवर्ड तपासला जात नाही. खरा पासवर्ड टाकू नका.'
+              )}
+            </p>
+          )}
+
           {/* Form */}
           <form onSubmit={handleFormSubmit} className="space-y-4">
             {isRegisterMode && (
@@ -260,8 +275,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             </Button>
           </form>
 
-          {/* Demo Personas for Instant Testing */}
-          <div className="pt-2 border-t border-navy/8 space-y-3">
+          {/* Demo Personas for Instant Testing (these accounts do not exist on the live backend) */}
+          {isMockMode && <div className="pt-2 border-t border-navy/8 space-y-3">
             <span className="text-[11px] font-bold uppercase tracking-wider text-navy/50 block">
               {pickLang(language, 'Instant Demo Citizen Profiles', 'त्वरित डेमो परीक्षण प्रोफाइल', 'त्वरित डेमो नागरिक प्रोफाइल')}
             </span>
@@ -285,7 +300,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                 </button>
               ))}
             </div>
-          </div>
+          </div>}
         </div>
       )}
     </Modal>

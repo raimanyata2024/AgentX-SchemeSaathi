@@ -27,6 +27,9 @@ export function getDemoProfile(): UserProfile {
 
 export function setDemoProfile(p: UserProfile): UserProfile {
   save('profile', p);
+  // Keep edits with the signed-in demo account, so they are still there after logging out and back in.
+  const email = load<string | null>('active_account', null);
+  if (email) save('accounts', { ...load<Record<string, UserProfile>>('accounts', {}), [email]: p });
   return p;
 }
 

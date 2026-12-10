@@ -206,7 +206,7 @@ Open **http://localhost:5173**.
 | Variable | Description |
 |---|---|
 | `VITE_API_BASE_URL` | Backend base URL, for example `http://localhost:8000/api/v1` |
-| `VITE_USE_MOCK` | `true` for offline demo data, `false` to use the real backend |
+| `VITE_LIVE_API` | `true` to start on the real backend; unset or `false` starts in offline demo mode |
 
 > 💡 **Mock vs Live:** Mock mode shows a small built-in sample of schemes and needs no backend. Live mode (the **Live API** badge in the header) uses the full catalogue, the AI assistant, documents and applications.
 
@@ -247,7 +247,7 @@ Backend tests cover the API, the eligibility engine, migrations, scheme seeding 
 
 ## ☁️ Deployment
 
-- **Frontend:** deployed on [Vercel](https://vercel.com). Set the project root to `frontend` and add `VITE_API_BASE_URL` and `VITE_USE_MOCK`. Vite reads these at build time, so redeploy after changing them.
+- **Frontend:** deployed on [Vercel](https://vercel.com). Set the project root to `frontend` and add `VITE_API_BASE_URL` (and `VITE_LIVE_API=true` only if the site should start on the real backend). Vite reads these at build time, so redeploy after changing them.
 - **Backend:** a production `Dockerfile` is included. It installs Tesseract OCR, runs migrations on startup and seeds the schemes. For the full feature set (OCR and background jobs), host it as a container on a service such as Render, Railway or Fly.io. Remember to add the frontend's URL to `ALLOWED_ORIGINS`.
 - **Database:** any managed PostgreSQL, such as Supabase or Neon. Create the tables with `alembic upgrade head`.
 
@@ -315,7 +315,7 @@ Made with ❤️ to help every citizen reach the benefits they deserve.
 
 ## 🆕 Offline demo mode and Track page
 
-- **Works with no backend.** The site defaults to demo mode (`VITE_USE_MOCK` unset or `true`). It bundles all 31 scheme JSON files, runs a TypeScript port of the deterministic eligibility engine against your profile, answers in English, Hindi and Marathi, and builds document checklists from each scheme's `required_documents`. If you switch to live mode and the backend is unreachable, the app falls back to demo mode automatically after a 6 second probe.
+- **Works with no backend.** The site defaults to demo mode (unless `VITE_LIVE_API=true`). It bundles all 31 scheme JSON files, runs a TypeScript port of the deterministic eligibility engine against your profile, answers in English, Hindi and Marathi, and builds document checklists from each scheme's `required_documents`. If you switch to live mode and the backend is unreachable, the app falls back to demo mode automatically after a 6 second probe.
 - **Faster first load.** Pages are lazy-loaded, so the initial JavaScript dropped from about 637 KB to about 107 KB (plus a cached vendor chunk). API calls time out after 15 seconds instead of hanging.
 - **Track page (`/track`).** Application progress stages, pending-task reminders, and an audit trail of agent tool calls, eligibility checks and profile updates. Status changes in demo mode are clearly labelled as simulation.
 - Regenerate the bundled catalogue after editing `backend/data/schemes/*.json` with `python3 frontend/scripts/gen-demo-catalogue.py`.

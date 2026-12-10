@@ -6,8 +6,8 @@ const REQUEST_TIMEOUT_MS = 15000;
 
 class APIClient {
   private token: string | null = null;
-  // Demo (offline) mode is the default: the site works with no backend. Set VITE_USE_MOCK=false to default to live.
-  private mockMode: boolean = import.meta.env.VITE_USE_MOCK !== 'false';
+  // Demo (offline) mode is the default: the site works with no backend. Set VITE_LIVE_API=true to default to live.
+  private mockMode: boolean = import.meta.env.VITE_LIVE_API !== 'true';
 
   constructor() {
     // Check localStorage if available in browser environment
